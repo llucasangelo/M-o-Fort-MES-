@@ -21,7 +21,7 @@ This repository is a **product manufacturing system** (generic products & steps)
 
 - **Platform events**: Never merge domain writes without a matching `platform_events` row in the same transaction (see audit doc).
 - **Generic domain**: Do not hard-code product, step, attribute or customer names (e.g. Montante, Pintura) in code. Behavior comes only from step `kind`, `config` keys and form field types; everything else is entered via forms. Customer setups live in seed fixtures.
-- **Integrations**: Use port/adapter pattern for Resend and eGestor; no direct SDK calls from domain services.
+- **Integrations**: Use port/adapter pattern for Resend and eGestor; no direct SDK calls from domain services. For eGestor HTTP details see [docs/integrations/egestor-api-reference.md](./docs/integrations/egestor-api-reference.md).
 - **Auth**: Access + refresh tokens; hash stored secrets; log auth events.
 - **MCP**: Separate bearer tokens with scopes; hash at rest; audit every use with `actor_type = mcp_token`.
 - **Secrets**: Never commit API keys; never put tokens or passwords in event payloads.

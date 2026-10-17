@@ -21,7 +21,8 @@ This folder holds architecture and product decisions for the manufacturing platf
 | [Audit & platform events](./architecture/audit-platform-events.md) | Mandatory event log for every interaction |
 | [MCP & agent access](./architecture/mcp.md) | Tokens for AI agents and insights |
 | [Resend (email)](./integrations/resend.md) | Planned email integration |
-| [eGestor API](./integrations/egestor.md) | Planned ERP/accounting integration |
+| [eGestor integration](./integrations/egestor.md) | Planned ERP sync (port/adapter, V1 stubs) |
+| [eGestor API reference](./integrations/egestor-api-reference.md) | REST auth, limits, endpoints — for agents implementing the adapter |
 | [V1 scope](./roadmap/v1.md) | What ships first vs. prepared for later |
 | [UI references](./references/README.md) | Dribbble dashboard inspiration (local images) |
 

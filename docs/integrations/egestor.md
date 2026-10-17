@@ -2,7 +2,9 @@
 
 ## Purpose
 
-[eGestor](https://egestor.com.br/) is a Brazilian management/ERP-style platform. Planned integration: **sales orders** (pedidos) and **customers** will be synchronized with eGestor. Products, stock and invoices may follow. Direction and the exact eGestor API are not researched yet.
+[eGestor](https://egestor.com.br/) is a Brazilian management/ERP-style platform. Planned integration: **sales orders** (pedidos) and **customers** will be synchronized with eGestor. Products, stock and invoices may follow.
+
+**API reference for agents:** [egestor-api-reference.md](./egestor-api-reference.md) (auth, limits, resource map, vendas/contatos/webhooks). Upstream spec: [egestor.docs.apiary.io](https://egestor.docs.apiary.io/) and [github.com/eGestor/documentacao-api](https://github.com/eGestor/documentacao-api).
 
 ## V1 status
 
@@ -35,11 +37,11 @@ flowchart LR
 
 | Env var | Description |
 |---------|-------------|
-| `EGESTOR_API_BASE_URL` | API base |
-| `EGESTOR_API_TOKEN` or OAuth client creds | Auth (confirm against official API docs at implementation) |
-| `EGESTOR_WEBHOOK_SECRET` | If webhooks used later |
+| `EGESTOR_API_BASE_URL` | Default `https://api.egestor.com.br/api` |
+| `EGESTOR_PERSONAL_TOKEN` | JWT from Configurações → API; exchange for `access_token` (server-side only) |
+| `EGESTOR_WEBHOOK_SECRET` | Validate inbound `securityToken` on webhooks |
 
-Exact auth and endpoints must be taken from current eGestor API documentation when integration starts.
+OAuth flow, rate limits (60/min), and endpoint list: [egestor-api-reference.md](./egestor-api-reference.md).
 
 ## Sync strategies (future)
 
