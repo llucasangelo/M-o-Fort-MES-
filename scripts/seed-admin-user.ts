@@ -5,7 +5,6 @@ import pg from "pg";
 import * as schema from "../src/infrastructure/db/schema";
 import { ensureDefaultOrganization } from "../src/infrastructure/db/import/import-vendas-2026";
 import { hashPassword } from "../src/lib/auth/password";
-import { loadAuthSecrets } from "../src/lib/auth/config";
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -20,11 +19,9 @@ async function main() {
 
   const pool = new pg.Pool({ connectionString: databaseUrl });
   const db = drizzle(pool, { schema });
-  const secrets = loadAuthSecrets();
-
   try {
     const orgId = await ensureDefaultOrganization(db);
-    const passwordHash = hashPassword(password, secrets.refreshTokenPepper);
+    const passwordHash = hashPassword(password);
 
     const existing = await db
       .select()

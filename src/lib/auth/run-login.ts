@@ -53,7 +53,10 @@ export async function runLogin(
     .limit(1);
 
   const user = rows[0];
-  if (!user || !verifyPassword(input.password, secrets.refreshTokenPepper, user.passwordHash)) {
+  if (
+    !user ||
+    !verifyPassword(input.password, user.passwordHash, secrets.refreshTokenPepper)
+  ) {
     await db.transaction(async (tx) => {
       await insertPlatformEvent(
         tx,
