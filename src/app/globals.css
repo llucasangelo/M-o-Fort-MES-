@@ -4,11 +4,13 @@
 @layer base {
   html {
     color-scheme: light;
+    min-height: 100%;
   }
   html[data-theme="dark"] {
     color-scheme: dark;
   }
   body {
+    min-height: 100dvh;
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);

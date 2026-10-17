@@ -53,7 +53,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold tracking-wide whitespace-nowrap transition-colors",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-semibold tracking-wide whitespace-nowrap transition-colors",
         "disabled:cursor-not-allowed disabled:opacity-50",
         variantClass[variant],
         sizeClass[size],

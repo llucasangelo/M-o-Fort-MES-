@@ -6,7 +6,12 @@ const controlBase =
   "focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus/30 " +
   "disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-fg-subtle";
 
-const controlSize = { md: "h-10 px-3 text-sm", lg: "h-12 px-4 text-base" } as const;
+/** xl: big numeric entry on the operator kiosk (e.g. final count). */
+const controlSize = {
+  md: "h-10 px-3 text-sm",
+  lg: "h-12 px-4 text-base",
+  xl: "h-16 px-4 text-3xl font-bold tabular-nums",
+} as const;
 export type ControlSize = keyof typeof controlSize;
 
 function stateClass(invalid: boolean | undefined) {

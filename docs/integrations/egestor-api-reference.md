@@ -195,10 +195,29 @@ Custom sale fields: `GET /config/vendas/customizado`.
 - Sales **cannot be fully edited** via API—only **status** (and OS status / custom fields). To change line items, **delete and recreate**.
 - Service sales are **OS**; same endpoints; NFSe generation available on sub-routes.
 
-| `situacao` | Meaning |
-|------------|---------|
-| `10` | Orçamento (quote) |
-| `50` | Venda (sale) |
+#### Sale kind: `tipo` and `situacao` (only 10 and 50)
+
+eGestor has **two sale kinds**. The list query parameter is `tipo`; the field stored on the record is `situacao`. **Same integers.**
+
+| Code | eGestor label | Meaning |
+|------|---------------|---------|
+| `10` | Orçamento | Quote. Not a confirmed sale. |
+| `50` | Venda | Confirmed sale. |
+
+There is **no third numeric kind**. Do not invent codes for “pedido”, “cancelada”, or OS.
+
+Related fields that are **not** this code:
+
+| Field | What it is |
+|-------|------------|
+| `ativo` | `false` when the sale was cancelled. `situacao` stays `10` or `50`. |
+| `listarCanceladas` | List filter: omit = active only; `1` = active and cancelled; `2` = cancelled only. |
+| `situacaoOS` | Free-text OS status (example in the blueprint: `"Em espera"`). Not `10` / `50`. |
+| Line `tipo` | `"produto"` or `"servico"` on a line item. Not the sale kind. |
+
+Purchases (`/compras`) reuse the same pair (`10` orçamento, `50` compra) on a different resource. Do not mix the two.
+
+**Sync:** manufacturing orders come from confirmed sales. Filter lists with `tipo=50` and treat a record as a sale only when `situacao` is `50`.
 
 **Create (`POST /vendas`)** — minimal mental model:
 
@@ -214,7 +233,7 @@ Custom sale fields: `GET /config/vendas/customizado`.
 
 **Fiscal sub-routes (usually post-V1):** `POST .../gerarNfe`, `POST .../gerarNfce`, `GET .../gerarNfse`, `GET .../nfe`, etc.
 
-**List filters useful for sync:** `filtro`, `dtTipo` (`dtVenda` | `dtCad` | `dtEntrega`), `dtIni`, `dtFim`, `tipo` (10/50), `listarCanceladas`, `fields`, `orderBy`.
+**List filters useful for sync:** `filtro`, `dtTipo` (`dtVenda` | `dtCad` | `dtEntrega`), `dtIni`, `dtFim`, `tipo` (`10` orçamento / `50` venda — see above), `listarCanceladas`, `fields`, `orderBy`.
 
 ## Webhooks (inbound to our app)
 

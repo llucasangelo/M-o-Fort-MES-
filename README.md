@@ -17,7 +17,19 @@ Next.js (App Router) with API health check and the **UI library** in `src/ui/` (
 cp .env.example .env
 npm install
 docker compose up -d   # optional: postgres + redis
+npm run db:migrate   # SQL migrations (webhook log)
+# Catalog schema: Drizzle — apply db/drizzle/*.sql or npm run db:migrate:drizzle when journal is wired
 ```
+
+### eGestor catalog (local Postgres)
+
+| Command | Description |
+|---------|-------------|
+| `npm run egestor:pull-vendas-2026` | Snapshot vendas 2026 from API → `data/migrations/` |
+| `npm run db:seed:vendas-2026` | Upsert snapshot into `customers` + `sales_orders` (Drizzle) |
+| `npm run egestor:pull-catalog` | Snapshot `produtos` + `categorias` from API |
+| `npm run db:seed:catalog` | Upsert into `products` + `product_categories` |
+| `npm run db:generate` | Regenerate SQL from `src/infrastructure/db/schema/` |
 
 ## Scripts
 

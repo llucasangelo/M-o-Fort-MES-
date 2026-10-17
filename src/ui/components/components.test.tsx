@@ -60,6 +60,45 @@ describe("DataTable", () => {
     );
     expect(screen.getByText("Nada aqui")).toHaveAttribute("colspan", "2");
   });
+
+  it("renders sortable column headers as buttons", async () => {
+    const user = userEvent.setup();
+    const onSort = vi.fn();
+    const sortableColumns = [
+      { id: "name", header: "Produto", sortable: true, cell: (row: Row) => row.name },
+      { id: "qty", header: "Qtd.", cell: (row: Row) => row.qty },
+    ];
+    render(
+      <DataTable
+        caption="Sort"
+        columns={sortableColumns}
+        rows={rows}
+        getRowId={(row) => row.id}
+        sort={{ columnId: "name", direction: "asc" }}
+        onSortColumn={onSort}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: /Produto/i }));
+    expect(onSort).toHaveBeenCalledWith("name");
+  });
+
+  it("calls onRowClick when a data row is activated", async () => {
+    const user = userEvent.setup();
+    const onRowClick = vi.fn();
+    render(
+      <DataTable
+        caption="Clique"
+        columns={columns}
+        rows={rows}
+        getRowId={(row) => row.id}
+        onRowClick={onRowClick}
+      />,
+    );
+    const table = screen.getByRole("table", { name: "Clique" });
+    const [, firstDataRow] = within(table).getAllByRole("row");
+    await user.click(firstDataRow);
+    expect(onRowClick).toHaveBeenCalledWith(rows[0]);
+  });
 });
 
 describe("Tabs", () => {
@@ -75,7 +114,7 @@ describe("Tabs", () => {
     expect(screen.getByText("Painel A")).toBeVisible();
     await userEvent.click(screen.getByRole("tab", { name: "Produção" }));
     expect(screen.getByRole("tabpanel", { name: "Produção" })).toHaveTextContent("Painel B");
-    expect(screen.getByText("Painel A")).not.toBeVisible();
+    expect(screen.queryByText("Painel A")).not.toBeInTheDocument();
   });
 
   it("supports arrow, Home and End keys with roving tabindex", async () => {

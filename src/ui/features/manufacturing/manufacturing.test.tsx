@@ -117,6 +117,29 @@ describe("OrderFlow", () => {
     expect(items[1]).toHaveTextContent("1 de 3 OPs");
     expect(items[2]).toHaveTextContent("Aguarda todas as OPs");
   });
+
+  it("keeps badge spacing when a stage has a side action", () => {
+    render(
+      <OrderFlow
+        label="Fluxo com ação"
+        stages={[
+          { id: "1", name: "Em espera", state: "done" },
+          {
+            id: "execucao",
+            name: "Em execução",
+            state: "waiting",
+            action: <button type="button">Enviar para produção</button>,
+          },
+          { id: "3", name: "Finalizado", state: "waiting" },
+        ]}
+      />,
+    );
+    const execution = within(screen.getByRole("list", { name: "Fluxo com ação" })).getAllByRole(
+      "listitem",
+    )[1];
+    expect(within(execution!).getByText("Em execução")).toBeInTheDocument();
+    expect(within(execution!).getByRole("button", { name: "Enviar para produção" })).toBeInTheDocument();
+  });
 });
 
 describe("QuantityEntryForm", () => {

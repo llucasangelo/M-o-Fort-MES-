@@ -7,8 +7,10 @@ export const rateLimitPolicyIds = [
   "auth.login",
   "auth.register",
   "auth.refresh",
+  "auth.logout",
   "api.read",
   "api.write",
+  "integrations.egestor",
 ] as const;
 
 export type RateLimitPolicyId = (typeof rateLimitPolicyIds)[number];

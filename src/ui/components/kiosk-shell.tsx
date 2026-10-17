@@ -19,7 +19,7 @@ export type KioskShellProps = {
  */
 export function KioskShell({ brand, eyebrow, title, aside, children, className }: KioskShellProps) {
   return (
-    <div className={cn("flex min-h-full flex-col bg-bg", className)}>
+    <div className={cn("flex min-h-dvh flex-col bg-bg", className)}>
       <header className="flex flex-wrap items-center gap-6 bg-surface-inverse px-6 py-4 text-fg-inverse">
         <div className="shrink-0">{brand}</div>
         <div className="min-w-0 flex-1 text-center">

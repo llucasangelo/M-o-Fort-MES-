@@ -6,6 +6,8 @@ import { ProductsScreen } from "./screens/products-screen";
 import { screenAnchor } from "./screens/screen-frame";
 import { SettingsScreen } from "./screens/settings-screen";
 import { ShopFloorScreen } from "./screens/shop-floor-screen";
+import { CountScreen } from "./screens/count-screen";
+import { ProductionManagerScreen } from "./screens/production-manager-screen";
 import { ShowroomSection } from "./showroom-section";
 
 export const demoScreens = [
@@ -13,7 +15,9 @@ export const demoScreens = [
   { id: "painel", label: "Painel", Screen: DashboardScreen },
   { id: "pedidos", label: "Pedidos", Screen: OrdersScreen },
   { id: "pedido-detalhe", label: "Detalhe do pedido", Screen: OrderDetailScreen },
-  { id: "producao", label: "Chão de fábrica", Screen: ShopFloorScreen },
+  { id: "producao", label: "Produção — gestor", Screen: ProductionManagerScreen },
+  { id: "operador", label: "Modo operador", Screen: ShopFloorScreen },
+  { id: "conferencia", label: "Conferência final", Screen: CountScreen },
   { id: "produtos", label: "Editor de produto", Screen: ProductsScreen },
   { id: "configuracoes", label: "Configurações", Screen: SettingsScreen },
 ] as const;

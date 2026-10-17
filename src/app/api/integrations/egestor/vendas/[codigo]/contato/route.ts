@@ -1,0 +1,27 @@
+import {
+  parseCodigoParam,
+  resultToResponse,
+  withEgestorRoute,
+} from "@/lib/integrations/egestor/route-handler";
+
+type RouteParams = { params: Promise<{ codigo: string }> };
+
+export async function GET(request: Request, { params }: RouteParams) {
+  const { codigo: raw } = await params;
+  const codigo = parseCodigoParam(raw);
+  if (codigo === null) {
+    return resultToResponse({
+      ok: false,
+      error: {
+        code: "validation",
+        message: "Código de venda inválido.",
+        httpStatus: 400,
+      },
+    });
+  }
+
+  return withEgestorRoute(request, async ({ adapter }) => {
+    const result = await adapter.getVendaContato(codigo);
+    return resultToResponse(result);
+  });
+}

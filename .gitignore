@@ -28,6 +28,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# local migration snapshots (ERP data)
+/data/migrations/
+
 # misc
 .DS_Store
 .vercel
+.env*

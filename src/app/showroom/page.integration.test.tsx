@@ -84,8 +84,7 @@ describe("/showroom page", () => {
 
   it("links every sidebar item to an existing screen and marks the active one", () => {
     render(<ShowroomRoute />);
-    // The shop-floor screen is the operator kiosk: it has no app sidebar.
-    for (const item of demoNav.filter((nav) => nav.id !== "producao")) {
+    for (const item of demoNav) {
       const frame = document.getElementById(screenAnchor(item.id)) as HTMLElement;
       expect(frame).toBeInTheDocument();
       const sidebar = within(frame).getByRole("navigation", { name: /^Navegação — / });
@@ -124,7 +123,7 @@ describe("/showroom page", () => {
 
   it("shop floor kiosk: Iniciar → Finalizar → Concluir verificação, without the app sidebar", async () => {
     render(<ShowroomRoute />);
-    const frame = document.getElementById(screenAnchor("producao")) as HTMLElement;
+    const frame = document.getElementById(screenAnchor("operador")) as HTMLElement;
     const floor = within(frame);
     expect(floor.queryByRole("navigation", { name: /^Navegação — / })).not.toBeInTheDocument();
     expect(floor.getByRole("heading", { level: 2, name: "Solda" })).toBeInTheDocument();
@@ -158,6 +157,70 @@ describe("/showroom page", () => {
     const nextQueue = floor.getByRole("table", { name: "Fila do setor" });
     expect(within(nextQueue).getByRole("button", { name: "Iniciar OP-2036" })).toBeEnabled();
     expect(floor.getByText("Mostrando 6 de 1.000 itens")).toBeInTheDocument();
+  });
+
+  it("production manager: KPIs, sector load with the bottleneck, and orders with their routings", async () => {
+    render(<ShowroomRoute />);
+    const manager = within(document.getElementById(screenAnchor("producao")) as HTMLElement);
+    expect(manager.getByRole("heading", { level: 1, name: "Produção" })).toBeInTheDocument();
+    expect(manager.getByRole("link", { name: /Abrir modo operador/ })).toHaveAttribute(
+      "href",
+      `#${screenAnchor("operador")}`,
+    );
+
+    const solda = manager.getByRole("article", { name: "Solda" });
+    expect(solda).toHaveTextContent("Gargalo");
+    const sectors = within(manager.getByRole("region", { name: "Setores · na ordem do roteiro" }));
+    expect(sectors.getAllByText("Gargalo")).toHaveLength(1);
+
+    const table = manager.getByRole("table", { name: "Ordens em produção" });
+    expect(within(table).getAllByRole("row")).toHaveLength(9);
+    const route = within(table).getByRole("list", { name: "Roteiro da OP-2031" });
+    expect(
+      within(route)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual([
+      "Corte: Concluída",
+      "Dobra terceirizada: Concluída",
+      "Solda: Em produção",
+      "Limpeza: Aguardando",
+      "Pintura: Aguardando",
+    ]);
+
+    await userEvent.click(manager.getByRole("tab", { name: /Por pedido/ }));
+    expect(manager.getByRole("article", { name: "Pedido PV-1043" })).toHaveTextContent(
+      "0 de 3 OPs concluídas",
+    );
+
+    await userEvent.click(manager.getByRole("tab", { name: /Atrasadas e bloqueadas/ }));
+    const attention = manager.getByRole("table", { name: "Ordens que precisam de atenção" });
+    expect(within(attention).getAllByRole("row")).toHaveLength(4);
+  });
+
+  it("final count: Conferir → count each item → confirm, flagging divergence", async () => {
+    render(<ShowroomRoute />);
+    const kiosk = within(document.getElementById(screenAnchor("conferencia")) as HTMLElement);
+    expect(kiosk.queryByRole("navigation", { name: /^Navegação — / })).not.toBeInTheDocument();
+    const queue = kiosk.getByRole("table", { name: "Pedidos prontos para conferir" });
+    expect(within(queue).getAllByRole("button", { name: /^Conferir/ })).toHaveLength(1);
+    await userEvent.click(within(queue).getByRole("button", { name: "Conferir PV-1042" }));
+
+    const check = kiosk.getByRole("region", { name: "Conferência · PV-1042 · Logística Sul" });
+    const confirm = within(check).getByRole("button", { name: "Confirmar contagem" });
+    expect(confirm).toBeDisabled();
+    expect(within(check).queryByRole("checkbox")).not.toBeInTheDocument();
+
+    await userEvent.type(within(check).getByRole("textbox", { name: "Contado OP-2020" }), "40");
+    expect(within(check).getByText("Confere")).toBeInTheDocument();
+    await userEvent.type(within(check).getByRole("textbox", { name: "Contado OP-2021" }), "118");
+    expect(within(check).getByText("Faltam 2")).toBeInTheDocument();
+    expect(within(check).getByText("1 item com divergência")).toBeInTheDocument();
+
+    await userEvent.click(within(check).getByRole("button", { name: "Confirmar com divergência" }));
+    expect(kiosk.getByText("PV-1042 conferido com divergência")).toBeInTheDocument();
+    const next = kiosk.getByRole("table", { name: "Pedidos prontos para conferir" });
+    expect(within(next).getByRole("button", { name: "Conferir PV-1039" })).toBeEnabled();
   });
 
   it("toggles the dark theme", async () => {

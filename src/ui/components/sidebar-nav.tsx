@@ -1,5 +1,12 @@
-import { useId, type ReactNode } from "react";
+import { useId, type ComponentType, type ReactNode } from "react";
 import { cn } from "@/ui/lib/cn";
+
+export type SidebarNavLinkProps = {
+  href: string;
+  className?: string;
+  children: ReactNode;
+  "aria-current"?: "page" | undefined;
+};
 
 export type NavItem = {
   id: string;
@@ -28,7 +35,17 @@ export type NavGroup = {
 export type SidebarNavProps = {
   groups: readonly NavGroup[];
   label: string;
+  /** Defaults to a plain anchor (showroom hashes). Pass Next.js `Link` in the app shell. */
+  LinkComponent?: ComponentType<SidebarNavLinkProps>;
 };
+
+function DefaultNavLink({ href, className, children, "aria-current": ariaCurrent }: SidebarNavLinkProps) {
+  return (
+    <a href={href} className={className} aria-current={ariaCurrent}>
+      {children}
+    </a>
+  );
+}
 
 function Badge({ value }: { value: number }) {
   return (
@@ -43,12 +60,20 @@ const linkState = (active: boolean | undefined) =>
     ? "bg-surface-inverse-muted text-fg-inverse"
     : "text-fg-inverse-muted hover:bg-surface-inverse-muted/60 hover:text-fg-inverse";
 
-function ListItems({ items, labelledBy }: { items: readonly NavItem[]; labelledBy?: string }) {
+function ListItems({
+  items,
+  labelledBy,
+  LinkComponent,
+}: {
+  items: readonly NavItem[];
+  labelledBy?: string;
+  LinkComponent: ComponentType<SidebarNavLinkProps>;
+}) {
   return (
     <ul aria-labelledby={labelledBy} className="flex flex-col gap-1">
       {items.map((item) => (
         <li key={item.id}>
-          <a
+          <LinkComponent
             href={item.href}
             aria-current={item.active ? "page" : undefined}
             className={cn(
@@ -59,14 +84,22 @@ function ListItems({ items, labelledBy }: { items: readonly NavItem[]; labelledB
             {item.icon}
             <span className="flex-1">{item.label}</span>
             {item.badge !== undefined && <Badge value={item.badge} />}
-          </a>
+          </LinkComponent>
         </li>
       ))}
     </ul>
   );
 }
 
-function FlowItems({ items, labelledBy }: { items: readonly NavItem[]; labelledBy?: string }) {
+function FlowItems({
+  items,
+  labelledBy,
+  LinkComponent,
+}: {
+  items: readonly NavItem[];
+  labelledBy?: string;
+  LinkComponent: ComponentType<SidebarNavLinkProps>;
+}) {
   return (
     <ol aria-labelledby={labelledBy} className="flex flex-col">
       {items.map((item, index) => (
@@ -74,7 +107,7 @@ function FlowItems({ items, labelledBy }: { items: readonly NavItem[]; labelledB
           {index < items.length - 1 && (
             <span aria-hidden className="absolute top-1/2 left-[27px] h-full w-0.5 bg-fg-inverse-muted/50" />
           )}
-          <a
+          <LinkComponent
             href={item.href}
             aria-current={item.active ? "page" : undefined}
             className={cn(
@@ -100,7 +133,7 @@ function FlowItems({ items, labelledBy }: { items: readonly NavItem[]; labelledB
               )}
             </span>
             {item.badge !== undefined && <Badge value={item.badge} />}
-          </a>
+          </LinkComponent>
         </li>
       ))}
     </ol>
@@ -108,7 +141,7 @@ function FlowItems({ items, labelledBy }: { items: readonly NavItem[]; labelledB
 }
 
 /** Vertical navigation for the dark (inverse) sidebar, in groups. Active state comes from the layout. */
-export function SidebarNav({ groups, label }: SidebarNavProps) {
+export function SidebarNav({ groups, label, LinkComponent = DefaultNavLink }: SidebarNavProps) {
   const baseId = useId();
   return (
     <nav aria-label={label} className="flex flex-col gap-6">
@@ -125,9 +158,9 @@ export function SidebarNav({ groups, label }: SidebarNavProps) {
               </p>
             )}
             {group.variant === "flow" ? (
-              <FlowItems items={group.items} labelledBy={headingId} />
+              <FlowItems items={group.items} labelledBy={headingId} LinkComponent={LinkComponent} />
             ) : (
-              <ListItems items={group.items} labelledBy={headingId} />
+              <ListItems items={group.items} labelledBy={headingId} LinkComponent={LinkComponent} />
             )}
           </div>
         );

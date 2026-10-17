@@ -36,19 +36,21 @@ export type AppShellProps = {
 /** Sidebar + topbar + content frame used by dashboard layouts. */
 export function AppShell({ brand, nav, sidebarFooter, topbar, children, className }: AppShellProps) {
   return (
-    <div className={cn("flex min-h-full bg-bg", className)}>
-      <aside className="hidden w-64 shrink-0 flex-col gap-8 bg-surface-inverse px-4 py-6 lg:flex">
+    <div className={cn("flex h-dvh overflow-hidden bg-bg", className)}>
+      <aside
+        className="hidden w-64 shrink-0 flex-col gap-8 overflow-y-auto bg-surface-inverse px-4 py-6 lg:flex lg:h-dvh"
+      >
         <div className="px-2">{brand}</div>
-        <div className="flex-1">{nav}</div>
+        <div className="min-h-0 flex-1">{nav}</div>
         {sidebarFooter && <div className="border-t border-surface-inverse-muted pt-4">{sidebarFooter}</div>}
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {topbar && (
-          <div className="flex h-16 items-center gap-4 border-b border-border bg-surface px-4 md:px-6">
+          <div className="flex h-16 shrink-0 items-center gap-4 border-b border-border bg-surface px-4 md:px-6">
             {topbar}
           </div>
         )}
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">{children}</main>
       </div>
     </div>
   );

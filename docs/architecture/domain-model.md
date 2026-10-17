@@ -88,6 +88,9 @@ Values store the stable `value` plus a `label` snapshot. Items are archived, nev
 | `sellable` | Can appear on a sales order line |
 | `status` | active \| archived |
 | `external_refs` | e.g. `{ "egestor": { "product_id": "…" } }` |
+| `product_kind` | Optional stable key for routing family (e.g. `longarina`, `montante`, `other`). Assigned when mirroring eGestor catalog using **tenant fixture rules** (substring on mirrored name), not hard-coded in domain services. |
+
+**eGestor catalog mirror (operational):** `customer`, `product`, and `sales_order` rows are upserted locally from sync/webhooks. ERP remains source for commercial data; Postgres holds what the MES reads for orders and sector queues. Classification rules live in `src/fixtures/<tenant>/` until a DB-backed settings table exists.
 
 `product_version`, immutable once published (`draft → published → retired`):
 
@@ -159,6 +162,8 @@ New behavior means **new config keys or kinds** with handlers, never `if (step.k
 | Entity | Key fields |
 |--------|-----------|
 | `sales_order` | `organization_id`, `number`, `customer_id`, `due_date`, `priority_seq` (assigned on confirmation, monotonic), `order_flow_version_id`, `status` (draft \| confirmed \| in_progress \| completed \| cancelled), `external_refs` |
+| `sales_order` (eGestor mirror) | `sale_kind` (`quote` \| `confirmed_sale` from ERP `situacao` 10/50 only), `egestor_active` (`ativo`; false = cancelled in ERP), `egestor_situacao` (raw code, audit), `egestor_codigo`, `egestor_payload`, `list_customer_name`, `list_seller_name`, `egestor_situacao_os` (denormalized at import/sync for Pedidos grid) |
+| `sales_order_history` | Append-only order detail timeline: `flow_advanced` / `flow_regressed` on `situacao_os` changes (not `platform_events`; import/created shown from `sales_order` timestamps in UI) |
 | `sales_order_line` | `product_version_id` (must be `sellable`), `quantity`, `attributes` (final configuration), `overridden_keys` (fields changed from the product default) |
 
 A new line copies `default_attributes`. Only fields with `editable_on_order = true` can be changed. Confirming the order instantiates the order routing's step instances.

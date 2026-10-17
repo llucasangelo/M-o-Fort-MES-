@@ -9,7 +9,7 @@ import { SectorDemo } from "./sector-demo";
 export function ShopFloorScreen() {
   return (
     <ScreenFigure
-      id="producao"
+      id="operador"
       title="Produção — chão de fábrica (modo operador)"
       description="Fora do layout normal: só a fila do setor, letras grandes e três toques — Iniciar, Finalizar, Concluir verificação."
     >
