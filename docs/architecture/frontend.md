@@ -95,7 +95,7 @@ Path alias (at bootstrap): `@/ui/...`, `@/app/...`, `@/domain/...`.
 
 ## Visual references
 
-Dashboard and KPI inspiration (manufacturing / industrial / B2B): [references/README.md](../references/README.md). Use for layout, density, and tone when designing `ui/features` — not for copying assets into production without license review.
+Dashboard and KPI inspiration (manufacturing / industrial / B2B): [references/README.md](../references/README.md). Mão Fort brand/marketing captures: [references/maofort/](../references/maofort/). Use for layout, density, and tone when designing `ui/features` — not for copying assets into production without license review.
 
 ## Styling (decide at bootstrap)
 

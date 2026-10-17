@@ -1,0 +1,18 @@
+{
+  "sourceUrl": "https://www.maofort.com.br/",
+  "title": "Mão Fort - Estrutura Porta Pallets em Curitiba",
+  "capturedAt": "2026-10-17",
+  "tool": "playwright",
+  "script": "scripts/capture-maofort-references.mjs",
+  "files": [
+    "desktop-hero.png",
+    "desktop-full.png",
+    "desktop-scroll-000.png",
+    "desktop-scroll-025.png",
+    "desktop-scroll-050.png",
+    "desktop-scroll-075.png",
+    "desktop-scroll-100.png",
+    "mobile-hero.png",
+    "mobile-full.png"
+  ]
+}
