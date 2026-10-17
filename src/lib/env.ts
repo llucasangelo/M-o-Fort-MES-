@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+function optionalNonEmpty(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   DATABASE_URL: z.string().url().optional(),
@@ -19,7 +24,18 @@ export type Env = z.infer<typeof envSchema>;
 export function loadEnv(
   source: Record<string, string | undefined> = process.env,
 ): Env {
-  return envSchema.parse(source);
+  return envSchema.parse({
+    NODE_ENV: source.NODE_ENV,
+    DATABASE_URL: optionalNonEmpty(source.DATABASE_URL),
+    REDIS_URL: optionalNonEmpty(source.REDIS_URL),
+    EGESTOR_API_BASE_URL: optionalNonEmpty(source.EGESTOR_API_BASE_URL),
+    EGESTOR_WEB_APP_BASE_URL: optionalNonEmpty(source.EGESTOR_WEB_APP_BASE_URL),
+    EGESTOR_PERSONAL_TOKEN: optionalNonEmpty(source.EGESTOR_PERSONAL_TOKEN),
+    EGESTOR_API_TOKEN: optionalNonEmpty(source.EGESTOR_API_TOKEN),
+    EGESTOR_WEBHOOK_SECRET: optionalNonEmpty(source.EGESTOR_WEBHOOK_SECRET),
+    AUTH_ACCESS_TOKEN_SECRET: optionalNonEmpty(source.AUTH_ACCESS_TOKEN_SECRET),
+    AUTH_REFRESH_TOKEN_PEPPER: optionalNonEmpty(source.AUTH_REFRESH_TOKEN_PEPPER),
+  });
 }
 
 /** Validated env for runtime (server-only). */

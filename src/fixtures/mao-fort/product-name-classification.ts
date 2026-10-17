@@ -24,7 +24,10 @@ export const maoFortProductNameClassification: ProductNameClassificationConfig =
   };
 
 /** PT-BR labels for UI (showroom, admin). */
-export const maoFortProductKindLabels: Record<string, string> = {
+export const maoFortProductKindLabels: Record<
+  "longarina" | "montante" | "other",
+  string
+> = {
   longarina: "Longarina",
   montante: "Montante",
   other: "Demais",

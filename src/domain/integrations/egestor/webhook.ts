@@ -27,7 +27,7 @@ export function parseEgestorWebhook(
   expectedSecurityToken: string | undefined,
 ): Result<EgestorWebhookPayload, EgestorError> {
   const action = input.action;
-  const module = input.module;
+  const webhookModule = input.module;
   const codigo = input.codigo;
   const date = input.date;
   const securityToken = input.securityToken;
@@ -38,7 +38,10 @@ export function parseEgestorWebhook(
       message: "Campo action inválido no webhook eGestor.",
     });
   }
-  if (!module || !webhookModules.includes(module as EgestorWebhookModule)) {
+  if (
+    !webhookModule ||
+    !webhookModules.includes(webhookModule as EgestorWebhookModule)
+  ) {
     return err({
       code: "validation",
       message: "Campo module inválido no webhook eGestor.",
@@ -78,7 +81,7 @@ export function parseEgestorWebhook(
 
   return ok({
     action: action as EgestorWebhookAction,
-    module: module as EgestorWebhookModule,
+    module: webhookModule as EgestorWebhookModule,
     codigo,
     date,
     securityToken,

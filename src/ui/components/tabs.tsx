@@ -111,7 +111,9 @@ export type TabsProps = {
 /** WAI-ARIA tabs with roving focus (arrow keys, Home, End). */
 export function Tabs({ items, label, defaultTab, className, onTabChange }: TabsProps) {
   const baseId = useId();
-  const [active, setActive] = useState(defaultTab ?? items[0]?.id);
+  const [active, setActive] = useState<string>(
+    () => defaultTab ?? items[0]?.id ?? "",
+  );
 
   function selectTab(tabId: string) {
     setActive(tabId);

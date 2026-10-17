@@ -48,7 +48,11 @@ async function mapWithConcurrency<T, R>(
     while (index < items.length) {
       const current = index;
       index += 1;
-      results[current] = await mapper(items[current]);
+      const item = items[current];
+      if (item === undefined) {
+        continue;
+      }
+      results[current] = await mapper(item);
     }
   }
 

@@ -79,7 +79,7 @@ function FamilyStepsEditor({
     <div className="flex flex-col gap-6">
       <div>
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">Sequência</p>
-        <RouteProgress steps={routePreview} />
+        <RouteProgress label={`Roteiro ${family.label}`} steps={routePreview} />
       </div>
       <ol className="flex flex-col gap-4">
         {family.steps.map((step, index) => (

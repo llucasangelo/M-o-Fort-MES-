@@ -5,9 +5,9 @@ import { getEgestorAdapter } from "@/infrastructure/egestor/factory";
 
 export function parseEgestorVendaCodigo(code: string): number | null {
   const trimmed = code.trim();
-  const pvMatch = /^PV-(\d+)$/i.exec(trimmed);
-  if (pvMatch) {
-    return Number.parseInt(pvMatch[1], 10);
+  const pvDigits = /^PV-(\d+)$/i.exec(trimmed)?.[1];
+  if (pvDigits) {
+    return Number.parseInt(pvDigits, 10);
   }
   const parsed = Number.parseInt(trimmed, 10);
   return Number.isFinite(parsed) ? parsed : null;
