@@ -50,7 +50,16 @@ flowchart TB
 
 ## Unit test standards
 
-- Colocate as `*.test.ts` next to source or under `__tests__` mirroring `src/` — pick one at bootstrap and stay consistent.
+- Colocate tests next to source. Vitest projects (see `vitest.config.ts`):
+
+  | Project | Files | Environment |
+  |---------|-------|-------------|
+  | `unit` | `*.test.ts` | node |
+  | `unit-ui` | `*.test.tsx` | jsdom + Testing Library (`src/ui/test/setup.ts`) |
+  | `integration` | `*.integration.test.ts` | node |
+  | `integration-ui` | `*.integration.test.tsx` (pages) | jsdom |
+
+  `npm run test:unit` runs `unit` + `unit-ui`; `npm run test:integration` runs both integration projects.
 - **Domain services**: table-driven cases for transitions (e.g. step status rules).
 - **No network** in unit tests; use fakes for ports (`EmailPort`, `EgestorPort`, cache).
 - **Deterministic**: freeze time with injected clock where `occurred_at` matters.

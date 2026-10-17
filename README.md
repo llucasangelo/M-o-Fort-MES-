@@ -4,7 +4,7 @@ Manufacturing platform — architecture in [`docs/`](./docs/README.md), agent ru
 
 ## Bootstrap status
 
-Barebones Next.js (App Router): **no UI pages**, no `ui/` folder. API health check only.
+Next.js (App Router) with API health check and the **UI library** in `src/ui/` (Tailwind v4 + design tokens, light/dark). Browse every component at **`/showroom`** (`npm run dev` → http://localhost:3000/showroom).
 
 ## Requirements
 
@@ -27,8 +27,8 @@ docker compose up -d   # optional: postgres + redis
 | `npm run build` | Production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm run test:unit` | Vitest unit project |
-| `npm run test:integration` | Vitest integration project |
+| `npm run test:unit` | Vitest unit + UI component tests |
+| `npm run test:integration` | Vitest integration tests (API + pages) |
 | `npm run test` | Both test suites |
 
 ## API
@@ -39,7 +39,8 @@ docker compose up -d   # optional: postgres + redis
 
 ```
 src/
-  app/              # Next.js (layout + API routes only)
+  app/              # Next.js routes: thin pages (/showroom) + API routes
+  ui/               # UI library: theme tokens, primitives, components, features
   domain/           # Pure business types & logic
   infrastructure/   # DB, cache, external adapters
   lib/              # env, rate-limit, events

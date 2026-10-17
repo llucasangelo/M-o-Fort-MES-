@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- **Email + password** registration and login.
+- **Single tenant.** One organization; no sign-up, no invites, no self-service password reset, no profile screen.
+- **Email + password** login. Users and their passwords are created and reset by an `admin` in **Administração → Usuários**.
 - **Access token** (short-lived) for API and MCP calls.
 - **Refresh token** (long-lived, rotatable) to obtain new access tokens without re-entering password.
 - All auth flows emit [platform events](./audit-platform-events.md).
@@ -21,11 +22,12 @@
 
 ## Flows
 
-### Register
+### User management (admin only)
 
-1. Validate email uniqueness per organization (or global — TBD).
-2. Hash password; create user.
-3. Event: `user.created`, `auth.registered`.
+1. Admin creates a user: name, email (unique), role, sector (for `sector_terminal`), initial password.
+2. Password is hashed; never echoed back or logged.
+3. Admin can set a new password (revokes the user's sessions), deactivate a user, or end sessions.
+4. Events: `user.created`, `user.updated`, `user.password_set`, `user.deactivated`, `auth.sessions_revoked`.
 
 ### Login
 
@@ -45,10 +47,16 @@
 1. Revoke refresh family (and optionally blocklist access until exp).
 2. Event: `auth.logout`.
 
-### Password reset (V1 optional; Resend when enabled)
+### Password recovery (ops only)
 
-1. Request reset → event `auth.password_reset_requested`.
-2. Consume token → `auth.password_reset_completed`.
+There is no recovery flow in the product. If the admin loses their own password, an operator with database access runs a maintenance script (planned: `scripts/set-password`) that hashes the new password with the same algorithm, revokes the user's sessions and inserts a `user.password_set` platform event with `actor_type = system`. Never write raw SQL password values.
+
+### Sector terminals (shop floor tablets)
+
+- A `sector_terminal` user is bound to one sector and can only read and act on that sector's queue.
+- Tablets stay logged in: long refresh lifetime for this role (e.g. 30 days, rotation still applies). Revoking the user's sessions logs the tablet out.
+- Actions taken on the tablet are authenticated as the terminal account. The person is identified by picking an **operator** (roster entry, not a credential); events carry `actor_type = user` (terminal) plus `operator_id` in the payload.
+- Picking an operator is identification, not authentication: there is no PIN or password per operator in V1.
 
 ## Middleware
 
@@ -63,16 +71,16 @@ Roles at organization level (V1 minimal):
 
 | Role | Capabilities |
 |------|----------------|
-| `owner` | All + MCP token management |
-| `admin` | Users, templates, orders |
-| `operator` | Execute steps, update orders |
-| `viewer` | Read-only |
+| `admin` | Everything: users and passwords, MCP tokens, audit log, settings, plus all manager capabilities |
+| `manager` | Customers, sales orders, production views, priorities, desktop steps (checks), reports |
+| `sector_terminal` | Its sector queue only: start / finish / check |
+| `viewer` | Read-only (dashboard, orders, production, reports) |
 
 Fine-grained permissions can extend via `permission` strings later.
 
 ## Security notes
 
-- **Mandatory route rate limits** including all auth flows (`login`, `register`, `refresh`, `password_reset_request`, `logout`) — [rate-limiting.md](./rate-limiting.md).
+- **Mandatory route rate limits** including all auth flows (`login`, `refresh`, `logout`) and admin password changes — [rate-limiting.md](./rate-limiting.md).
 - No passwords in events; never log tokens.
 - Refresh reuse detection revokes entire token family.
 - MCP tokens are separate credential type — see [mcp.md](./mcp.md).

@@ -1,0 +1,169 @@
+/*
+ * Design tokens — single source of colour, radius and shadow values.
+ * Feature code uses the Tailwind utilities generated from @theme below
+ * (bg-surface, text-fg-muted, bg-primary…), never raw hex values.
+ *
+ * Palette inspired by the Mão Fort brand captures (rack-blue navy and
+ * safety orange) and the industrial dashboard references in docs/references.
+ * Every semantic token must exist in :root (light) AND [data-theme="dark"];
+ * src/ui/theme/tokens.test.ts enforces it.
+ */
+
+:root {
+  /* Surfaces */
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-muted: #eef1f6;
+  --surface-sunken: #e4e9f1;
+  --surface-inverse: #13234d;
+  --surface-inverse-muted: #1b3170;
+  --border: #d9dfea;
+  --border-strong: #b8c2d6;
+
+  /* Text */
+  --fg: #0b1530;
+  --fg-muted: #5b6478;
+  --fg-subtle: #7d879b;
+  --fg-inverse: #ffffff;
+  --fg-inverse-muted: #a3b0c9;
+
+  /* Actions — primary is safety orange with dark text (6.3:1) */
+  --primary: #ff6b00;
+  --primary-hover: #ff8124;
+  --primary-fg: #0b1530;
+  --secondary: #1e3a8a;
+  --secondary-hover: #22408f;
+  --secondary-fg: #ffffff;
+  --focus: #2a52b5;
+
+  /* Status tones: solid + soft background + readable foreground on soft */
+  --brand: #2a52b5;
+  --brand-soft: #eef3ff;
+  --brand-soft-fg: #1d4ed8;
+  --accent: #ff6b00;
+  --accent-soft: #fff1e6;
+  --accent-soft-fg: #b54200;
+  --success: #16a34a;
+  --success-soft: #ecfdf3;
+  --success-soft-fg: #15803d;
+  --warning: #f59e0b;
+  --warning-soft: #fff7e6;
+  --warning-soft-fg: #b45309;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-soft-fg: #b91c1c;
+  --neutral: #64748b;
+  --neutral-soft: #eef1f6;
+  --neutral-soft-fg: #475569;
+
+  --shadow-card: 0 1px 2px rgb(11 21 48 / 0.06), 0 1px 3px rgb(11 21 48 / 0.08);
+  --shadow-overlay: 0 12px 32px rgb(11 21 48 / 0.18);
+}
+
+[data-theme="dark"] {
+  --bg: #0a1020;
+  --surface: #0f172b;
+  --surface-muted: #141e36;
+  --surface-sunken: #0b1224;
+  --surface-inverse: #081022;
+  --surface-inverse-muted: #14204a;
+  --border: #212c47;
+  --border-strong: #33405f;
+
+  --fg: #e2e8f4;
+  --fg-muted: #a3b0c9;
+  --fg-subtle: #7d89a3;
+  --fg-inverse: #ffffff;
+  --fg-inverse-muted: #a3b0c9;
+
+  --primary: #ff7a1a;
+  --primary-hover: #ff8f40;
+  --primary-fg: #0b1530;
+  --secondary: #3d67d1;
+  --secondary-hover: #4d76de;
+  --secondary-fg: #ffffff;
+  --focus: #8fb0ff;
+
+  --brand: #5b84f0;
+  --brand-soft: #14204a;
+  --brand-soft-fg: #8fb0ff;
+  --accent: #ff7a1a;
+  --accent-soft: #2a1a0c;
+  --accent-soft-fg: #ff8a3d;
+  --success: #22c55e;
+  --success-soft: #0f2a1c;
+  --success-soft-fg: #4ade80;
+  --warning: #f59e0b;
+  --warning-soft: #2b2110;
+  --warning-soft-fg: #fbbf24;
+  --danger: #ef4444;
+  --danger-soft: #2d1316;
+  --danger-soft-fg: #f87171;
+  --neutral: #7d89a3;
+  --neutral-soft: #172038;
+  --neutral-soft-fg: #a3b0c9;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Only token colours exist: the default Tailwind palette is removed. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-inverse-muted: var(--surface-inverse-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-fg-inverse-muted: var(--fg-inverse-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-fg: var(--secondary-fg);
+  --color-focus: var(--focus);
+
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-fg: var(--brand-soft-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-fg: var(--accent-soft-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-fg: var(--success-soft-fg);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-fg: var(--warning-soft-fg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-fg: var(--danger-soft-fg);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-soft-fg: var(--neutral-soft-fg);
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-overlay: var(--shadow-overlay);
+}

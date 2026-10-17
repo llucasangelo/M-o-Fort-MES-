@@ -35,7 +35,7 @@ Default for manufacturing **definitions** (templates): **class S**.
 
 3. **Version stamps** (recommended):
    - Per org: `cache:org:{orgId}:v` integer incremented on any template mutation.
-   - Cached entries keyed as `cache:product_template:{id}:v{orgVersion}` or store `orgVersion` inside value and reject on read if mismatch.
+   - Cached entries keyed as `cache:product:{id}:v{orgVersion}` or store `orgVersion` inside value and reject on read if mismatch.
 
 4. **Read path**:
    - Try Redis with typed deserializer (JSON parse + Zod).
@@ -73,8 +73,9 @@ Example key namespaces (illustrative):
 | Key pattern | Value type | Class | TTL cap |
 |-------------|------------|-------|---------|
 | `org:{id}:settings` | `OrgSettings` | S | 24h (refreshed on read) |
-| `product_template:{id}:active` | `ProductTemplateVersion` | S | 24h |
-| `step_templates:{versionId}` | `StepTemplate[]` | S | 24h |
+| `product:{id}:published` | `ProductVersion` | S | 24h |
+| `routing:{routingId}` | `Routing` (steps + dependencies) | S | 24h |
+| `order_flow:{orgId}:published` | `OrderFlowVersion` | S | 24h |
 | `rl:{policyId}:…` | counter | E | per [rate-limiting.md](./rate-limiting.md) |
 | `session_hint:{sessionId}` | `SessionHint` | S | align with session |
 

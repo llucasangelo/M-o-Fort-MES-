@@ -73,4 +73,4 @@ flowchart TB
 
 - UI wireframes and component library choice.
 - Exact ORM (Prisma, Drizzle, etc.) — decide at bootstrap.
-- Multi-tenant vs. single-tenant — default assumption: **organization/workspace** boundary with row-level scoping (to be confirmed at bootstrap).
+- Tenancy: **decided: single tenant** (one organization). Tables keep `organization_id` (one seeded row holds the organization settings) so audit, cache keys and MCP scoping stay uniform; there are no sign-up or multi-org flows.

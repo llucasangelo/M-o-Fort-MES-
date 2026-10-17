@@ -14,7 +14,7 @@ Users connect **AI agents** (Cursor, custom MCP clients, etc.) to get **insights
 
 | Capability | Description |
 |------------|-------------|
-| Create token | User with `owner` or `admin` (TBD) generates labeled token |
+| Create token | User with `admin` role generates labeled token |
 | Scopes | e.g. `read:orders`, `read:events`, `read:products` — no write scopes in V1 unless explicitly added |
 | Expiry | Optional `expires_at`; default 90 days |
 | Revocation | Immediate; event `mcp.token_revoked` |
@@ -33,7 +33,8 @@ Users connect **AI agents** (Cursor, custom MCP clients, etc.) to get **insights
 
 | Tool | Scope | Description |
 |------|-------|-------------|
-| `list_manufacturing_orders` | `read:orders` | Filter by status, product |
+| `list_sales_orders` | `read:orders` | Filter by status, customer |
+| `list_production_orders` | `read:orders` | Filter by status, product, step |
 | `get_order_timeline` | `read:orders`, `read:events` | Steps + platform events for one order |
 | `summarize_wip` | `read:orders` | Aggregates by step status |
 | `search_platform_events` | `read:events` | Audit search for agents |

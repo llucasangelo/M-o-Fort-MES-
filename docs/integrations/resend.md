@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Transactional email: welcome, verify email (if added), password reset, order notifications, digest reports.
+Transactional email: order notifications, digest reports. (No password reset or invite emails: single tenant, admin-managed users.)
 
 ## V1 status
 
@@ -24,9 +24,8 @@ Transactional email: welcome, verify email (if added), password reset, order not
 
 ## Flows when enabled
 
-1. Password reset link.
-2. Invite user to organization (post-V1).
-3. Optional: step assignment notification.
+1. Optional: order ready for packaging / shipping notification.
+2. Optional: periodic digest to managers.
 
 ## Local dev
 

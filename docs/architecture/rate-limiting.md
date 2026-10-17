@@ -38,7 +38,7 @@ sequenceDiagram
 
 1. **Next.js Middleware** — global baseline by IP (and path prefix) for `app` routes and `/api/*`.
 2. **Route wrapper** — each Route Handler / Server Action entry calls `assertRateLimit(policyId, dimensions)` after parsing route identity but **before** DB/auth heavy work where possible.
-3. **Auth routes** — additional policies keyed by **IP + email** (login/register/reset) and **IP + session/user** (refresh).
+3. **Auth routes** — additional policies keyed by **IP + email** (login) and **IP + session/user** (refresh).
 
 ## Policy registry (conceptual)
 
@@ -49,9 +49,8 @@ Policies are declared in code (`lib/rate-limit/policies.ts` at implementation), 
 | `global.ip` | All `/api/*` | Sliding window | 300 req | 1 min | `ip` |
 | `global.page` | Document navigations (middleware) | Sliding window | 120 req | 1 min | `ip` |
 | `auth.login` | `POST .../auth/login` | Fixed window | 10 failures / 30 success | 15 min | `ip`, `email` |
-| `auth.register` | `POST .../auth/register` | Fixed window | 5 | 1 hour | `ip`, `email` |
 | `auth.refresh` | `POST .../auth/refresh` | Sliding window | 60 | 1 min | `ip`, `sessionId` or `ip` |
-| `auth.password_reset_request` | reset request | Fixed window | 3 | 1 hour | `ip`, `email` |
+| `admin.user_password_set` | Admin sets a user password | Fixed window | 20 | 1 hour | `userId` |
 | `auth.logout` | logout | Sliding window | 30 | 1 min | `ip`, `userId` |
 | `api.write` | POST/PUT/PATCH/DELETE (authenticated) | Token bucket | 120 | 1 min | `userId`, `orgId` |
 | `api.read` | GET (authenticated) | Sliding window | 600 | 1 min | `userId`, `orgId` |
@@ -68,7 +67,6 @@ Exact numbers are tunable via env overrides; **defaults above are the documented
 | Uniform errors | `401` on bad credentials; `429` when limited — do not reveal which threshold tripped |
 | Account lockout | Optional: after N failures, extend window or require cooldown — implement via same Redis keys |
 | Refresh | Limit per IP and per refresh family/session to slow token replay |
-| Register | Strict per IP and per email to prevent spam tenants |
 
 ### Unauthenticated vs authenticated
 

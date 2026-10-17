@@ -2,12 +2,17 @@
 
 ## Purpose
 
-[eGestor](https://egestor.com.br/) is a Brazilian management/ERP-style platform. Future integration may sync products, stock, invoices, or customers between this manufacturing system and eGestor.
+[eGestor](https://egestor.com.br/) is a Brazilian management/ERP-style platform. Planned integration: **sales orders** (pedidos) and **customers** will be synchronized with eGestor. Products, stock and invoices may follow. Direction and the exact eGestor API are not researched yet.
 
 ## V1 status
 
 - **Not required for V1 launch.**
-- Domain model keeps optional `external_refs` on manufacturing orders and product templates, e.g. `{ "egestor": { "product_id": "..." } }`.
+- Domain model keeps optional `external_refs` on sales orders, customers and products, e.g. `{ "egestor": { "order_id": "..." } }`.
+- **Prepared in V1** (stubs behind `EgestorPort`, no real calls):
+  - `EgestorPort.pushSalesOrder(order)`, `pullSalesOrders(since)`, `pullCustomers(since)`.
+  - Internal endpoints with rate-limit policies and audit: `POST /api/integrations/egestor/sync/orders`, `POST /api/integrations/egestor/sync/customers` (manual trigger), `POST /api/integrations/egestor/webhook` (signature-checked, returns 501 until wired).
+  - Idempotent upsert keyed by the external id in `external_refs`.
+  - Order detail reserves a sync status slot (not synced / synced at / error).
 
 ## Design: anti-corruption layer
 

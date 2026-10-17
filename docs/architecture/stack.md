@@ -13,7 +13,7 @@
 ### PostgreSQL
 
 - **Role**: System of record.
-- **Expected entities** (high level): users, credentials, refresh sessions, organizations, products, product definitions, step definitions, step instances / work orders, attachments metadata, platform_events, mcp_api_tokens.
+- **Expected entities** (high level): users, credentials, refresh sessions, organizations, products, product versions, routings / step definitions, order flows, sales orders, production orders, step instances, step entries, attachments metadata, platform_events, mcp_api_tokens.
 - **Migrations**: Versioned SQL or ORM migrations; no manual drift in production.
 
 ### Redis

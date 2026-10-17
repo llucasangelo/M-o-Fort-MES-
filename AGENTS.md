@@ -5,19 +5,22 @@ This repository is a **product manufacturing system** (generic products & steps)
 ## Read first
 
 1. [docs/README.md](./docs/README.md) — doc index  
-2. [docs/architecture/overview.md](./docs/architecture/overview.md) — system context  
-3. [docs/architecture/audit-platform-events.md](./docs/architecture/audit-platform-events.md) — **mandatory** event on interactions  
-4. [docs/architecture/typescript.md](./docs/architecture/typescript.md) — strict TS & boundaries  
-5. [docs/architecture/caching.md](./docs/architecture/caching.md) — **strong** typed Redis rules  
-6. [docs/architecture/testing.md](./docs/architecture/testing.md) — **mandatory** unit + integration tests  
-7. [docs/architecture/rate-limiting.md](./docs/architecture/rate-limiting.md) — **mandatory** limits on all routes + auth  
-8. [docs/architecture/frontend.md](./docs/architecture/frontend.md) — **`ui/` components**, thin pages  
-9. [docs/roadmap/v1.md](./docs/roadmap/v1.md) — what to build first  
+2. [docs/product/overview.md](./docs/product/overview.md) — product scope & decisions  
+3. [docs/product/screens.md](./docs/product/screens.md) — screens, roles, viewports  
+4. [docs/architecture/overview.md](./docs/architecture/overview.md) — system context  
+5. [docs/architecture/domain-model.md](./docs/architecture/domain-model.md) — unified products, DAG routings, entries  
+6. [docs/architecture/audit-platform-events.md](./docs/architecture/audit-platform-events.md) — **mandatory** event on interactions  
+7. [docs/architecture/typescript.md](./docs/architecture/typescript.md) — strict TS & boundaries  
+8. [docs/architecture/caching.md](./docs/architecture/caching.md) — **strong** typed Redis rules  
+9. [docs/architecture/testing.md](./docs/architecture/testing.md) — **mandatory** unit + integration tests  
+10. [docs/architecture/rate-limiting.md](./docs/architecture/rate-limiting.md) — **mandatory** limits on all routes + auth  
+11. [docs/architecture/frontend.md](./docs/architecture/frontend.md) — **`ui/` components**, thin pages  
+12. [docs/roadmap/v1.md](./docs/roadmap/v1.md) — what to build first  
 
 ## Hard rules
 
 - **Platform events**: Never merge domain writes without a matching `platform_events` row in the same transaction (see audit doc).
-- **Generic domain**: Do not hard-code specific manufacturing steps or product types in code; use templates and `config` JSON.
+- **Generic domain**: Do not hard-code product, step, attribute or customer names (e.g. Montante, Pintura) in code. Behavior comes only from step `kind`, `config` keys and form field types; everything else is entered via forms. Customer setups live in seed fixtures.
 - **Integrations**: Use port/adapter pattern for Resend and eGestor; no direct SDK calls from domain services.
 - **Auth**: Access + refresh tokens; hash stored secrets; log auth events.
 - **MCP**: Separate bearer tokens with scopes; hash at rest; audit every use with `actor_type = mcp_token`.
@@ -26,6 +29,8 @@ This repository is a **product manufacturing system** (generic products & steps)
 - **Cache**: Use only the typed cache module; class **S** keys invalidate after successful DB commit; never read stale template data post-write.
 - **Tests**: Every change and every regression fix **must** include unit tests and integration tests (as applicable). No PR without tests for code changes. Regression tests must fail on the old behavior.
 - **Rate limits**: Every new `/api` route registers a policy; auth routes use auth policies. Return `429` + `Retry-After`; check limits before expensive auth work.
+- **Language**: The entire UI is **PT-BR** (labels, messages, validation errors). Docs, code, identifiers and comments are **English**.
+- **Viewports**: Every screen is complete in tablet landscape, desktop and mobile portrait (see [docs/product/screens.md](./docs/product/screens.md)).
 - **Frontend**: All reusable UI lives under `src/ui/` (`primitives`, `components`, `features`). `app/**/page.tsx` only composes feature components — no fat pages or duplicated markup.
 
 ## Stack (when coding starts)
@@ -71,8 +76,6 @@ Update the relevant file under `docs/` in the same PR as code changes. Add ADRs 
 
 ## Questions to ask the human if unclear
 
-- Multi-tenant signup model
-- Default locale (PT-BR vs EN)
 - Whether all GET requests must emit audit events or only sensitive ones
 
 ## Do not (until requested)

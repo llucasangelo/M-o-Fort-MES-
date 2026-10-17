@@ -29,8 +29,8 @@
 | `actor_id` | text nullable | User id, token id, or job name |
 | `session_id` | UUID nullable | Auth session correlation |
 | `request_id` | text nullable | HTTP request id |
-| `action` | text | Namespaced verb, e.g. `product_template.created` |
-| `entity_type` | text nullable | e.g. `manufacturing_order` |
+| `action` | text | Namespaced verb, e.g. `product_version.published` |
+| `entity_type` | text nullable | e.g. `production_order` |
 | `entity_id` | text nullable | Target record id |
 | `severity` | enum | `info` \| `warning` \| `error` |
 | `payload` | jsonb | Context: diff, IP hash, user agent, error code |
@@ -68,8 +68,11 @@ sequenceDiagram
 
 `{resource}.{verb}` in snake_case or dot.case consistently, e.g.:
 
-- `manufacturing_order.created`
+- `sales_order.confirmed`
+- `production_order.created`
 - `step_instance.status_changed`
+- `step_instance.started` (payload includes `operator_id` for tablet actions)
+- `step_instance.reprioritized`
 - `auth.login_failed`
 - `mcp.token_used`
 
