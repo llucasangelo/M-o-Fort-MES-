@@ -93,6 +93,10 @@ Path alias (at bootstrap): `@/ui/...`, `@/app/...`, `@/domain/...`.
 | **Accessibility** | Primitives enforce labels, focus, keyboard; feature components reuse them |
 | **i18n-ready** | User-visible strings passed in or via dictionary hook (locale TBD) |
 
+## Visual references
+
+Dashboard and KPI inspiration (manufacturing / industrial / B2B): [references/README.md](../references/README.md). Use for layout, density, and tone when designing `ui/features` — not for copying assets into production without license review.
+
 ## Styling (decide at bootstrap)
 
 - **Tailwind CSS** + design tokens in `ui/primitives` (recommended for Vercel/Next).

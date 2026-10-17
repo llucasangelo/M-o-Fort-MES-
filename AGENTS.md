@@ -77,7 +77,7 @@ Update the relevant file under `docs/` in the same PR as code changes. Add ADRs 
 
 ## Do not (until requested)
 
-- Scaffold Next.js or install dependencies (bootstrap was doc-only).
+- Add `ui/` or product pages without an explicit request (bootstrap is API + layout shell only).
 - Wire Resend or eGestor production credentials.
 - Disable audit for “performance” without an ADR.
 - Merge code changes without unit and integration tests (see testing.md).

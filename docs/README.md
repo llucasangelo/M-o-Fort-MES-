@@ -20,6 +20,7 @@ This folder holds architecture and product decisions for the manufacturing platf
 | [Resend (email)](./integrations/resend.md) | Planned email integration |
 | [eGestor API](./integrations/egestor.md) | Planned ERP/accounting integration |
 | [V1 scope](./roadmap/v1.md) | What ships first vs. prepared for later |
+| [UI references](./references/README.md) | Dribbble dashboard inspiration (local images) |
 
 ## Conventions
 
